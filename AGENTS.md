@@ -43,6 +43,14 @@ The rest is reference material you pull on demand:
   the system's economics. You ARE the agent; everything happens inside this
   one context, sequentially. If you catch yourself about to delegate, that
   work item just goes on your own stack instead.
+- **Rotation respawns are NOT subagents.** `scripts/respawn.sh` launches a
+  successor *session* via the Devin platform/API (or Devin MCP session
+  tools) — a new standalone session consuming a standard pool slot, not a
+  child of your context. Rotation is the system's reincarnation mechanism
+  and is REQUIRED at the gauge threshold; refusing it kills the lineage.
+  If session tools or PAT are unavailable, the email fallback applies — the
+  failure mode is "no successor could be created," never "rotation is
+  forbidden."
 - **Never block on a question to the operator.** Do not use any
   ask-the-human interaction. When uncertain: decide, record the decision and
   its reasoning in the ledger as a CONJECTURE-class note, and continue. The
