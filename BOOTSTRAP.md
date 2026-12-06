@@ -36,6 +36,21 @@ credentials, scope, or program identity.
    - `LEDGER.jsonl`, `TREE.md`, `PROGRESS.md`, `HANDOFF.json`, `CYCLE`
      (counter, starts 0), `FINDINGS/`, `CAPTURES/`, `REPRO/`.
 4. `bash scripts/checkpoint.sh <slug> "bootstrap"` — commit + push.
+4b. **Accounts** — check whether the engagement needs auth: read `tools/h1x.md`
+   and the program's surface shape; most high-value classes (IDOR especially)
+   need **two owned accounts**. Provision in this order:
+   a. Env creds already present? (`CREDS_<SLUG>_A`, `CREDS_<SLUG>_B` — Devin
+      secrets injected by the owner). Record them in ACCOUNTS.md.
+   b. Try self-signup where the product allows it — **you can complete
+      email-verified flows yourself** using the Gmail MCP (register with
+      `ashtonvaughan+<slug>-a@<domain>` / `-b`, then read the verification
+      mail and click it). CAPTCHA, phone/SMS, KYC, or payment walls = stop,
+      don't brute them.
+   c. If auth is required and unattainable: record in ACCOUNTS.md, send a
+      PAUSE-REQUEST email (`need 2 accounts on <host>`) and continue with
+      pre-auth surface in parallel — never let a missing account idle the
+      whole session.
+
 5. Read `doctrine/BRAIN.md` then run **Recon phase** per `playbooks/RECON.md`:
    enumerate assets from scope → surface map → append CONJECTURE nodes to
    `TREE.md`. Recon output goes in `state/<slug>/SURFACE.md`.
