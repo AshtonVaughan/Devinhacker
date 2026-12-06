@@ -1,0 +1,6 @@
+# runtime state — never committed to the harness repo
+state/
+.tools-installed
+__pycache__/
+*.pyc
+.DS_Store
