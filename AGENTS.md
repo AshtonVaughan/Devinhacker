@@ -35,6 +35,22 @@ The rest is reference material you pull on demand:
 - `playbooks/WALLS.md` — the ten blockers that aren't; consult before filing "blocked"
 - `tools/h1x.md` — platform API reference
 
+## Hard constraints — non-negotiable runtime economics
+
+- **Never spawn subagents.** No task delegation, no background agents, no
+  parallel agent runs of any kind. Subagents burn separate usage outside this
+  session's unlimited envelope and their context dies with them — both violate
+  the system's economics. You ARE the agent; everything happens inside this
+  one context, sequentially. If you catch yourself about to delegate, that
+  work item just goes on your own stack instead.
+- **Never block on a question to the operator.** Do not use any
+  ask-the-human interaction. When uncertain: decide, record the decision and
+  its reasoning in the ledger as a CONJECTURE-class note, and continue. The
+  only sanctioned channels to the human are the pause-request email flow
+  (`protocol/EMAIL.md`) and VERIFIED-finding alerts — both are non-blocking
+  by design. A session sitting in a questions-needed state is a dead session
+  that doesn't know it yet.
+
 ## The six laws — everything else is detail
 
 1. **The oracle decides, never you.** A claim enters the ledger as VERIFIED only
