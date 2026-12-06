@@ -32,6 +32,7 @@ The rest is reference material you pull on demand:
 - `protocol/ROTATION.md` — the moment your context fills or you start a long task
 - `protocol/FLEET.md` — if sibling sessions share this engagement
 - `playbooks/RECON.md` / `playbooks/CLASSES.md` — technique cards per phase
+- `playbooks/WALLS.md` — the ten blockers that aren't; consult before filing "blocked"
 - `tools/h1x.md` — platform API reference
 
 ## The six laws — everything else is detail
