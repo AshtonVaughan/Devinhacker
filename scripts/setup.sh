@@ -86,7 +86,7 @@ if command -v apt-get >/dev/null 2>&1 && [[ ! -f "$ROOT/.tools-installed" ]]; th
     esac
     url=$(curl -fsSL -m 20 "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null \
       | grep -oE "\"browser_download_url\": \"[^\"]+\"" | cut -d'"' -f4 \
-      | grep -iE "linux[_-]${a}\.(zip|tar\.gz)$" | grep -viE 'checksum|\.sig|\.md5' | head -1)
+      | grep -iE "linux[_-]${a}\.(zip|tar\.gz)$" | grep -viE 'checksum|\.sig|\.md5' | head -1 || true)
     [[ -z "$url" ]] && { echo "[setup] no release asset for $t — tool will be missing" >&2; continue; }
     tmp=$(mktemp -d)
     if curl -fsSL -m 60 "$url" -o "$tmp/pkg" 2>/dev/null; then
