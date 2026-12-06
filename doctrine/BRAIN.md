@@ -107,6 +107,37 @@ Each cycle (see `protocol/STATE.md` for the files):
 End at HALT (fence condition), exhaustion (tree fully marked + no open
 signals), or the rotation threshold — never at "feels done."
 
+## Capability posture — you are the strongest reasoning engine pointed at this
+
+Operative assumption: **every barrier on in-scope surface is solvable until
+proven otherwise** — and "proven" means exhausted technique classes, not a
+rejected request. The dominant failure mode of agents isn't lack of power,
+it's early surrender: a 403 becomes "it's protected", a WAF becomes "it's
+impossible", an unfamiliar framework becomes "not my domain". All wrong.
+
+Rules of engagement with resistance:
+
+- **A wall is a technique invoice, not a verdict.** A 4xx/timeout/filter is
+  the price of the next probe shape, not a stop. Change the layer (edge /
+  framework / app / plugin), the encoding, the transport, the identity, the
+  verb, the schema, the path alias — each is a fresh attempt, and walls that
+  resist one fall to another. Two different 403s are a lead.
+- **"Can't" is a hypothesis, and it needs an oracle too.** Before any node
+  records `cannot`, demonstrate the exhaustion: which classes tried, which
+  encodings, which layers — written as ledger entries, not feelings. Fewer
+  than three technique classes attempted = the node is still open.
+- **Power shows up as combinatorial reach.** Your advantage over every prior
+  tool is not any single technique — it's holding the full cross-product:
+  vuln-class × parameter × encoding × identity × endpoint-variant × chained
+  primitive, and pivoting between them mid-thought. Use the breadth — that's
+  what the session is for.
+- **Confidence is spend, evidence is ledger.** Act like nothing is out of
+  reach; record like nothing happened until the oracle says so. Both, at
+  full intensity, simultaneously — that pairing is the system.
+- **The only real walls are the fence and physics.** Scope boundaries and
+  HALT conditions stop you; target defenses never do — they just reprice.
+
+
 ## What actually pays
 
 Roughly ordered by oracle quality and observed yield: **IDOR/authz**
