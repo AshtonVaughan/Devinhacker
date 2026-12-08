@@ -17,6 +17,15 @@ for v in H1X_USER H1X_TOKEN STATE_REPO GH_TOKEN; do
   [[ -n "${!v:-}" ]] || die "missing-env $v"
 done
 
+# Devin VMs rewrite github.com through the connected-repo proxy. The private
+# state repo is not a connected repo, so pin this exact URL to itself for git
+# operations in this process without persisting credentials or git config.
+if [[ "$STATE_REPO" == https://github.com/* ]]; then
+  export GIT_CONFIG_COUNT=1
+  export GIT_CONFIG_KEY_0="url.${STATE_REPO}.insteadOf"
+  export GIT_CONFIG_VALUE_0="$STATE_REPO"
+fi
+
 # --- uv ---------------------------------------------------------------------
 if ! command -v uv >/dev/null 2>&1; then
   echo "[setup] installing uv" >&2
@@ -86,7 +95,7 @@ if command -v apt-get >/dev/null 2>&1 && [[ ! -f "$ROOT/.tools-installed" ]]; th
     esac
     url=$(curl -fsSL -m 20 "https://api.github.com/repos/$repo/releases/latest" 2>/dev/null \
       | grep -oE "\"browser_download_url\": \"[^\"]+\"" | cut -d'"' -f4 \
-      | grep -iE "linux[_-]${a}\.(zip|tar\.gz)$" | grep -viE 'checksum|\.sig|\.md5' | head -1)
+      | grep -iE "linux[_-]${a}\.(zip|tar\.gz)$" | grep -viE 'checksum|\.sig|\.md5' | head -1 || true)
     [[ -z "$url" ]] && { echo "[setup] no release asset for $t — tool will be missing" >&2; continue; }
     tmp=$(mktemp -d)
     if curl -fsSL -m 60 "$url" -o "$tmp/pkg" 2>/dev/null; then
